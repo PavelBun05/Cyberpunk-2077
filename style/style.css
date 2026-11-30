@@ -1,0 +1,411 @@
+@import url(../fonts/Archangelsk/archangelsk.css);
+@import url(../fonts/Roboto/roboto.css);
+
+:root {
+  --color-accent: #f8f200;
+  --color-black: #000000;
+  --color-text-accent: #52bedc;
+  --color-text-gray: #777777;
+  --color-text-black: #000000;
+  --color-text-white: #ffffff;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  text-decoration: none;
+  list-style: none;
+}
+
+.vissualy-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.header {
+  width: 100%;
+  position: absolute;
+  z-index: 1;
+}
+
+.header__container {
+  padding: 20px 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 auto;
+  max-width: 1280px;
+}
+
+.header__socials {
+  display: flex;
+  gap: 40px;
+}
+
+.header__social-item {
+  width: 30px;
+  height: 30px;
+}
+
+.swaper {
+  height: 1000px;
+  position: relative;
+  overflow: hidden;
+}
+
+.swaper__slide {
+  position: absolute;
+  object-fit: cover;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.swaper__slide.active {
+  opacity: 1;
+}
+
+.swaper__info-about {
+  position: absolute;
+  padding: 70px;
+  background-color: var(--color-accent);
+  z-index: 1;
+}
+
+.border-rectangle {
+  clip-path: polygon(
+    10% 0,
+    100% 0,
+    100% calc(100% - 17%),
+    calc(100% - 10%) 100%,
+    0 100%,
+    0 17%
+  );
+}
+
+.swaper-container {
+  padding: 0 36px;
+  max-width: 1280px;
+  margin: auto;
+  height: 100%;
+  display: flex;
+  align-items: end;
+  justify-content: end;
+}
+
+.swaper__info-about-text {
+  font-family: "Archangelsk";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 62px;
+  line-height: 63px;
+  color: var(--color-black);
+}
+
+.swaper__info-about-btn {
+  margin-top: 25px;
+  padding: 19px 50px;
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 40px;
+  text-align: center;
+  color: var(--color-accent);
+  background-color: var(--color-black);
+}
+
+.section-container {
+  padding: 70px 36px;
+  margin: 0 auto;
+  max-width: 1280px;
+}
+
+.section__heading {
+  font-family: "Archangelsk";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 62px;
+  line-height: 100%;
+  margin-bottom: 25px;
+}
+
+.section__btn {
+  width: min-content;
+  padding: 19px 50px;
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 100%;
+  text-align: center;
+  border: none;
+}
+
+.section__heading--dark {
+  color: var(--color-text-black);
+}
+
+.section__heading--light {
+  color: var(--color-text-white);
+}
+
+.simple-text {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 34px;
+}
+
+.simple-text--opacity {
+  color: var(--color-text-gray);
+}
+
+.simple-text--dark {
+  color: var(--color-text-black);
+}
+
+.simple-text--light {
+  color: var(--color-text-white);
+}
+
+.text-acction {
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 34px;
+  color: var(--color-text-accent);
+}
+
+.description__text {
+  width: 75%;
+  margin-bottom: 70px;
+}
+
+.description__gallary {
+  display: grid;
+  grid-template-columns: 37% auto;
+  grid-template-rows: repeat(2, 196px);
+  grid-auto-flow: column dense;
+  gap: 32px;
+}
+
+.description__gallary-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.description__gallary-img--bigger {
+  grid-column: 2;
+  grid-row: 1 / 3;
+}
+
+.transition-background {
+  width: 100%;
+  height: 70px;
+}
+
+.game-stock {
+  background-color: var(--color-black);
+}
+
+.game-stock__container {
+  display: grid;
+  column-gap: 32px;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto;
+}
+
+.section__heading {
+  margin: 0 0 14px;
+}
+
+.game-stock__title-row {
+  grid-column: 1 /3;
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 25px;
+  gap: 32px;
+}
+
+.game-stock__text {
+  grid-column: 1 /3;
+  width: 75%;
+  margin-bottom: 25px;
+}
+.game-stock__form-container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 32px;
+}
+
+.game-stock__form {
+  max-width: 460px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: flex-end;
+}
+
+.game-stock__form-input {
+  width: 100%;
+  padding: 0 0 14px;
+  background: none;
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 300;
+  font-size: 18px;
+  color: var(--color-text-white);
+  border: none;
+  border-bottom: 1px solid var(--color-text-white);
+}
+
+.game-stock__file-upload {
+  width: 100%;
+  height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 14px 0;
+  background:
+    linear-gradient(to right, var(--color-text-white) 50%, transparent 50%) top
+      left / 16px 1px repeat-x,
+    linear-gradient(to right, var(--color-text-white) 50%, transparent 50%)
+      bottom left / 16px 1px repeat-x,
+    linear-gradient(to bottom, var(--color-text-white) 50%, transparent 50%) top
+      left / 1px 16px repeat-y,
+    linear-gradient(to bottom, var(--color-text-white) 50%, transparent 50%) top
+      right / 1px 16px repeat-y;
+  color: var(--color-text-white);
+  font-family: "Roboto";
+  font-style: normal;
+  font-weight: 300;
+}
+
+.game-stock__file-text {
+  font-size: 18px;
+  border-bottom: 1px solid var(--color-text-white);
+}
+
+.game-stock__file-hint {
+  font-size: 14px;
+  color: var(--color-text-white);
+}
+
+.game-stock__form-btn {
+  color: var(--color-text-black);
+  background-color: var(--color-accent);
+}
+
+.game-stock__picture-container {
+  display: flex;
+  justify-content: flex-end;
+  gap: 32px;
+}
+
+.game-stock__product {
+  position: relative;
+  height: 456px;
+}
+
+.game-stock__picture {
+  width: 296px;
+  position: relative;
+  z-index: 1;
+  margin-top: 25px;
+}
+
+.game-stock__picture-background {
+  height: 100%;
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 0;
+}
+
+.game-stock__picture-background--flipped {
+  transform: scaleY(-1);
+}
+
+.game-stock__form-checkbox-label {
+  color: var(--color-text-white);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.game-stock__form-checkbox {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--color-text-white);
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+}
+
+.game-stock__form-checkbox:checked::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 3px;
+  height: 7px;
+  border: solid var(--color-accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.game-stock__form-checkbox-text {
+  font-family: "Roboto";
+  font-weight: 300;
+  font-size: 12px;
+  line-height: 100%;
+}
+
+.coloboration-hp {
+  background-color: var(--color-accent);
+}
+
+@media (max-width: 1200px) {
+  .description__gallary {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 196px 424px;
+  }
+
+  .description__gallary-img--bigger {
+    grid-column: 1 /3;
+    grid-row: 2;
+  }
+
+  .game-stock__picture-container {
+    flex-direction: column;
+    align-items: center;
+    grid-column: 2 /2;
+    grid-row: 1 / 4;
+  }
+
+  .game-stock__title-row {
+    grid-column: 1 /1;
+    position: relative;
+    z-index: 1;
+  }
+
+  .game-stock__text {
+    grid-column: 1 /1;
+  }
+}
