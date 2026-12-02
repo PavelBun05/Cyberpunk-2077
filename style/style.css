@@ -2,6 +2,7 @@
 @import url(../fonts/Roboto/roboto.css);
 
 :root {
+  --color-white: #ffffff;
   --color-accent: #f8f200;
   --color-black: #000000;
   --color-text-accent: #52bedc;
@@ -15,6 +16,7 @@
   margin: 0;
   text-decoration: none;
   list-style: none;
+  border: none;
 }
 
 .vissualy-hidden {
@@ -41,6 +43,7 @@
   align-items: center;
   margin: 0 auto;
   max-width: 1280px;
+  gap: 32px;
 }
 
 .header__socials {
@@ -57,10 +60,12 @@
   height: 1000px;
   position: relative;
   overflow: hidden;
+  isolation: isolate;
 }
 
 .swaper__slide {
   position: absolute;
+  z-index: 0;
   object-fit: cover;
   inset: 0;
   width: 100%;
@@ -68,25 +73,36 @@
   opacity: 0;
   transition: opacity 1s ease;
 }
+
+.swaper::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(229, 230, 243, 0.7) 0%, rgba(255, 255, 255, 0) 29.69%);
+  pointer-events: none;
+}
+
 .swaper__slide.active {
   opacity: 1;
 }
 
 .swaper__info-about {
+  box-sizing: border-box;
   position: absolute;
   padding: 70px;
   background-color: var(--color-accent);
-  z-index: 1;
+  z-index: 2;
 }
 
 .border-rectangle {
   clip-path: polygon(
-    10% 0,
+    60px 0,
     100% 0,
-    100% calc(100% - 17%),
-    calc(100% - 10%) 100%,
+    100% calc(100% - 60px),
+    calc(100% - 60px) 100%,
     0 100%,
-    0 17%
+    0 60px
   );
 }
 
@@ -101,7 +117,7 @@
 }
 
 .swaper__info-about-text {
-  font-family: "Archangelsk";
+  font-family: 'Archangelsk';
   font-style: normal;
   font-weight: 400;
   font-size: 62px;
@@ -112,7 +128,7 @@
 .swaper__info-about-btn {
   margin-top: 25px;
   padding: 19px 50px;
-  font-family: "Roboto";
+  font-family: 'Roboto';
   font-style: normal;
   font-weight: 700;
   font-size: 24px;
@@ -129,18 +145,18 @@
 }
 
 .section__heading {
-  font-family: "Archangelsk";
+  font-family: 'Archangelsk';
   font-style: normal;
   font-weight: 400;
   font-size: 62px;
   line-height: 100%;
-    margin: 0 0 25px;
+  margin: 0 0 25px;
 }
 
 .section__btn {
   width: min-content;
   padding: 19px 50px;
-  font-family: "Roboto";
+  font-family: 'Roboto';
   font-style: normal;
   font-weight: 700;
   font-size: 18px;
@@ -158,7 +174,7 @@
 }
 
 .simple-text {
-  font-family: "Roboto";
+  font-family: 'Roboto';
   font-style: normal;
   font-weight: 400;
   font-size: 18px;
@@ -178,11 +194,8 @@
 }
 
 .text-acction {
-  font-family: "Roboto";
   font-style: normal;
   font-weight: 700;
-  font-size: 18px;
-  line-height: 34px;
   color: var(--color-text-accent);
 }
 
@@ -259,7 +272,7 @@
   width: 100%;
   padding: 0 0 14px;
   background: none;
-  font-family: "Roboto";
+  font-family: 'Roboto';
   font-style: normal;
   font-weight: 300;
   font-size: 18px;
@@ -278,16 +291,16 @@
   gap: 7px;
   padding: 14px 0;
   background:
-    linear-gradient(to right, var(--color-text-white) 50%, transparent 50%) top
-      left / 16px 1px repeat-x,
-    linear-gradient(to right, var(--color-text-white) 50%, transparent 50%)
-      bottom left / 16px 1px repeat-x,
-    linear-gradient(to bottom, var(--color-text-white) 50%, transparent 50%) top
-      left / 1px 16px repeat-y,
-    linear-gradient(to bottom, var(--color-text-white) 50%, transparent 50%) top
-      right / 1px 16px repeat-y;
+    linear-gradient(to right, var(--color-text-white) 50%, transparent 50%) top left / 16px 1px
+      repeat-x,
+    linear-gradient(to right, var(--color-text-white) 50%, transparent 50%) bottom left / 16px 1px
+      repeat-x,
+    linear-gradient(to bottom, var(--color-text-white) 50%, transparent 50%) top left / 1px 16px
+      repeat-y,
+    linear-gradient(to bottom, var(--color-text-white) 50%, transparent 50%) top right / 1px 16px
+      repeat-y;
   color: var(--color-text-white);
-  font-family: "Roboto";
+  font-family: 'Roboto';
   font-style: normal;
   font-weight: 300;
 }
@@ -355,7 +368,7 @@
 }
 
 .game-stock__form-checkbox:checked::after {
-  content: "";
+  content: '';
   position: absolute;
   left: 4px;
   top: 1px;
@@ -367,7 +380,7 @@
 }
 
 .game-stock__form-checkbox-text {
-  font-family: "Roboto";
+  font-family: 'Roboto';
   font-weight: 300;
   font-size: 12px;
   line-height: 100%;
@@ -377,14 +390,14 @@
   background-color: var(--color-accent);
 }
 
-.coloboration-hp__container{
+.coloboration-hp__container {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 32px;
 }
 
-.coloboration-hp__picture-container{
+.coloboration-hp__picture-container {
   width: 50%;
   display: flex;
   justify-content: center;
@@ -393,12 +406,12 @@
   gap: 32px;
 }
 
-.coloboration-hp__hp-monitore{
+.coloboration-hp__hp-monitore {
   width: 100%;
   max-width: 624px;
 }
 
-.coloboration-hp__hp-x-cyberpunk{
+.coloboration-hp__hp-x-cyberpunk {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -411,12 +424,14 @@
   height: 30px;
 }
 
-.coloboration-hp__x-line1, .coloboration-hp__x-line2 {
+.coloboration-hp__x-line1,
+.coloboration-hp__x-line2 {
   position: absolute;
   top: 50%;
   width: 90px;
   height: 1px;
-  background-color: var(--color-black);}
+  background-color: var(--color-black);
+}
 
 .coloboration-hp__x-line1 {
   transform: rotate(20deg);
@@ -426,31 +441,133 @@
   transform: rotate(-20deg);
 }
 
-.coloboration-hp__information{
+.coloboration-hp__information {
   width: 50%;
 }
 
-.coloboration-hp__list{
-  margin-top: 25px;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
+.coloboration-hp__text {
+  margin-bottom: 25px;
 }
 
-.coloboration-hp__list-item{
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.coloboration-hp__btn{
+.coloboration-hp__btn {
   margin-top: 40px;
   color: var(--color-accent);
   background-color: var(--color-text-black);
 }
 
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.buy-cyberpank {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-black);
+}
+
+.buy-cyberpunk__container {
+  display: grid;
+  grid-template-columns: 1fr 624px;
+  gap: 32px;
+}
+
+.buy-cyberpunk__picture-container {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(max(0px, min(calc(50vw - 16px), calc(100vw - 692px))) - 32px);
+}
+
+.buy-cyberpunk__picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.buy-cyberpunk__information {
+  grid-column: 2;
+  color: var(--color-text-white);
+}
+
+.buy-cyberpunk__main-text {
+  display: block;
+  font-family: 'Roboto';
+  font-size: 24px;
+  line-height: 100%;
+  margin-bottom: 25px;
+}
+
+.buy-cyberpunk__list {
+  margin-bottom: 70px;
+}
+
+.buy-cyberpunk__list-platform {
+  display: grid;
+  grid-template-columns: min-content min-content;
+  column-gap: 80px;
+  row-gap: 48px;
+}
+
+.buy-cyberpunk__list-item {
+  display: flex;
+  align-items: center;
+}
+
+.footer__container {
+  padding: 13px 36px;
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  background-color: var(--color-white);
+}
+
+.logo {
+  max-width: 296px;
+  width: 100%;
+}
+
+.footer__logo-container,
+.footer__links,
+.footer__registered-trademark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  flex-flow: row wrap;
+  text-align: center;
+}
+
+.footer__registered-trademark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 0;
+  font-family: Roboto;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 100%;
+  background-color: var(--color-black);
+  color: var(--color-text-white);
+}
 
 @media (max-width: 1200px) {
+  .game-stock__text {
+    width: 100%;
+  }
+
   .description__gallary {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 196px 424px;
@@ -476,5 +593,131 @@
 
   .game-stock__text {
     grid-column: 1 /1;
+  }
+
+  .coloboration-hp__hp-x-cyberpunk {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 1024px) {
+  .footer__container {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 880px) {
+  .game-stock__title-row {
+    align-items: flex-start;
+    margin-bottom: 0;
+  }
+
+  .game-stock__title-row img {
+    width: 62px;
+  }
+  .section__heading {
+    font-size: 30px;
+  }
+  .game-stock__container {
+    grid-template-columns: 1fr;
+  }
+  .game-stock__picture-container {
+    grid-column: 1 /1;
+    grid-row: 1;
+    flex-direction: row;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 25px;
+  }
+
+  .game-stock__product {
+    height: 131px;
+  }
+
+  .game-stock__picture {
+    width: 85px;
+    margin-top: 8px;
+  }
+
+  .buy-cyberpunk__container {
+    grid-template-columns: 1fr;
+    padding-top: 0 !important;
+  }
+
+  .buy-cyberpunk__picture-container {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: calc(100% + 72px);
+    margin-left: -36px;
+  }
+
+  .buy-cyberpunk__picture {
+    position: static;
+    height: auto;
+  }
+
+  .buy-cyberpunk__information {
+    grid-column: 1;
+  }
+}
+@media (max-width: 724px) {
+  .swaper__info-about-text {
+    font-size: 30px;
+    line-height: 100%;
+  }
+
+  .swaper__info-about-btn {
+    font-size: 20px;
+    line-height: 100%;
+  }
+  .section-container {
+    padding: 70px 12px;
+  }
+
+  .header__container {
+    flex-direction: column;
+  }
+
+  .header__socials {
+    gap: 16px;
+  }
+
+  .swaper-container {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .swaper__info-about {
+    width: 100vw;
+  }
+
+  .description__gallary {
+    grid-template-columns: 1fr;
+    grid-template-rows: 196px 196px 424px;
+  }
+
+  .description__gallary-img--bigger {
+    grid-column: 1;
+  }
+
+  .description__text {
+    width: 100%;
+  }
+
+  .coloboration-hp__container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .coloboration-hp__information,
+  .coloboration-hp__picture-container {
+    width: 100%;
+  }
+
+  .buy-cyberpunk__list-platform {
+    column-gap: 40px;
   }
 }
